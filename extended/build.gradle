@@ -95,7 +95,7 @@ dependencies {
         exclude group: 'org.neo4j', module: 'neo4j-kernel'
     }
     implementation group: 'com.unboundid', name: 'unboundid-ldapsdk', version: '6.0.11'
-    implementation group: 'org.jsoup', name: 'jsoup', version: '1.15.3'
+    implementation group: 'org.jsoup', name: 'jsoup', version: '1.24.1'
     implementation group: 'org.apache.commons', name: 'commons-csv', version: '1.10.0', {
         exclude group: 'org.apache.commons', module: 'commons-io'
         exclude group: 'org.apache.commons', module: 'commons-lang3'
