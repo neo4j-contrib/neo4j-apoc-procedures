@@ -15,7 +15,7 @@ downloadLicenses {
 
 allprojects {
     group = 'org.neo4j.procedure'
-    version = '2026.10.2'
+    version = '2026.10.0'
     archivesBaseName = 'apoc'
     description = """neo4j-apoc-procedures"""
 }
