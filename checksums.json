@@ -1008,5 +1008,10 @@
         "sha1": "d25bdc7c1ae7698e0531c200d5640802b9a645f9",
         "sha256": "67ddc4c886cfa70f75d7d4d975b8fca16d6005b4bc53cce9d72718612695730a",
         "md5": "32d24fdae1e4464a75337048de44f577"
+    },
+    "2026.10.0": {
+        "sha1": "781f1ad31fda72992c3f6bed869918bfb367bf2b",
+        "sha256": "06d8a6c977add3504ad5f8370b31c0ea1efeee567773c24c3611c3ee2d60547f",
+        "md5": "f1b43171398b14eed4dd63f85e1b0f91"
     }
 }

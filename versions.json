@@ -2,15 +2,15 @@
     {
         "neo4j": "2026.10.2",
         "neo4jVersion": "2026.10.2",
-        "apoc": "2026.04.0",
-        "version": "2026.04.0",
-        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/2026.04.0",
-        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/2026.04.0",
-        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/2026.04.0/apoc-2026.04.0-extended.jar",
-        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/2026.04.0/apoc-2026.04.0-extended.jar",
-        "sha1": "c973367c892ef3326aa5595ed83bb0a508cacb2e",
-        "sha256": "bbc4b1116763d808261864376d9d77767024325ab555d13d8c825ffeb0df1a4f",
-        "md5": "79020df74a3582812200369781e5f47a",
+        "apoc": "2026.10.0",
+        "version": "2026.10.0",
+        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/2026.10.0",
+        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/2026.10.0",
+        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/2026.10.0/apoc-2026.10.0-extended.jar",
+        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/2026.10.0/apoc-2026.10.0-extended.jar",
+        "sha1": "781f1ad31fda72992c3f6bed869918bfb367bf2b",
+        "sha256": "06d8a6c977add3504ad5f8370b31c0ea1efeee567773c24c3611c3ee2d60547f",
+        "md5": "f1b43171398b14eed4dd63f85e1b0f91",
         "config": {
             "+:dbms.security.procedures.unrestricted": [
                 "apoc.*"
@@ -2522,15 +2522,15 @@
     {
         "neo4j": "4.4.4",
         "neo4jVersion": "4.4.4",
-        "apoc": "4.4.0.3",
-        "version": "4.4.0.3",
-        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "sha1": "b7b26ec7c22680d347fb3c8e3b0392e6a03fe73c",
-        "sha256": "e823b79f6e7138ab5a591add723300dc0faa6b8df0b66dd052fc3095bdf5fd92",
-        "md5": "14e47d615337c7ed097891d48161bba0",
+        "apoc": "4.4.0.6",
+        "version": "4.4.0.6",
+        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "sha1": "69b3d431412e8cb6196a8112c02456e47d3e4c7e",
+        "sha256": "41fb0522fd31cd35ed2c011714e4428cdb09fa7c3455a86380cad40a437a78d1",
+        "md5": "50b517bc652b4904d6c8948e37dafbb3",
         "config": {
             "+:dbms.security.procedures.unrestricted": [
                 "apoc.*"
@@ -2540,15 +2540,15 @@
     {
         "neo4j": "4.4.3",
         "neo4jVersion": "4.4.3",
-        "apoc": "4.4.0.3",
-        "version": "4.4.0.3",
-        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "sha1": "b7b26ec7c22680d347fb3c8e3b0392e6a03fe73c",
-        "sha256": "e823b79f6e7138ab5a591add723300dc0faa6b8df0b66dd052fc3095bdf5fd92",
-        "md5": "14e47d615337c7ed097891d48161bba0",
+        "apoc": "4.4.0.6",
+        "version": "4.4.0.6",
+        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "sha1": "69b3d431412e8cb6196a8112c02456e47d3e4c7e",
+        "sha256": "41fb0522fd31cd35ed2c011714e4428cdb09fa7c3455a86380cad40a437a78d1",
+        "md5": "50b517bc652b4904d6c8948e37dafbb3",
         "config": {
             "+:dbms.security.procedures.unrestricted": [
                 "apoc.*"
@@ -2558,15 +2558,15 @@
     {
         "neo4j": "4.4.2",
         "neo4jVersion": "4.4.2",
-        "apoc": "4.4.0.3",
-        "version": "4.4.0.3",
-        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "sha1": "b7b26ec7c22680d347fb3c8e3b0392e6a03fe73c",
-        "sha256": "e823b79f6e7138ab5a591add723300dc0faa6b8df0b66dd052fc3095bdf5fd92",
-        "md5": "14e47d615337c7ed097891d48161bba0",
+        "apoc": "4.4.0.6",
+        "version": "4.4.0.6",
+        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "sha1": "69b3d431412e8cb6196a8112c02456e47d3e4c7e",
+        "sha256": "41fb0522fd31cd35ed2c011714e4428cdb09fa7c3455a86380cad40a437a78d1",
+        "md5": "50b517bc652b4904d6c8948e37dafbb3",
         "config": {
             "+:dbms.security.procedures.unrestricted": [
                 "apoc.*"
@@ -2576,15 +2576,15 @@
     {
         "neo4j": "4.4.1",
         "neo4jVersion": "4.4.1",
-        "apoc": "4.4.0.3",
-        "version": "4.4.0.3",
-        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "sha1": "b7b26ec7c22680d347fb3c8e3b0392e6a03fe73c",
-        "sha256": "e823b79f6e7138ab5a591add723300dc0faa6b8df0b66dd052fc3095bdf5fd92",
-        "md5": "14e47d615337c7ed097891d48161bba0",
+        "apoc": "4.4.0.6",
+        "version": "4.4.0.6",
+        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "sha1": "69b3d431412e8cb6196a8112c02456e47d3e4c7e",
+        "sha256": "41fb0522fd31cd35ed2c011714e4428cdb09fa7c3455a86380cad40a437a78d1",
+        "md5": "50b517bc652b4904d6c8948e37dafbb3",
         "config": {
             "+:dbms.security.procedures.unrestricted": [
                 "apoc.*"
@@ -2594,15 +2594,15 @@
     {
         "neo4j": "4.4.0",
         "neo4jVersion": "4.4.0",
-        "apoc": "4.4.0.3",
-        "version": "4.4.0.3",
-        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.3",
-        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.3/apoc-4.4.0.3-all.jar",
-        "sha1": "b7b26ec7c22680d347fb3c8e3b0392e6a03fe73c",
-        "sha256": "e823b79f6e7138ab5a591add723300dc0faa6b8df0b66dd052fc3095bdf5fd92",
-        "md5": "14e47d615337c7ed097891d48161bba0",
+        "apoc": "4.4.0.6",
+        "version": "4.4.0.6",
+        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/4.4.0.6",
+        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/4.4.0.6/apoc-4.4.0.6-all.jar",
+        "sha1": "69b3d431412e8cb6196a8112c02456e47d3e4c7e",
+        "sha256": "41fb0522fd31cd35ed2c011714e4428cdb09fa7c3455a86380cad40a437a78d1",
+        "md5": "50b517bc652b4904d6c8948e37dafbb3",
         "config": {
             "+:dbms.security.procedures.unrestricted": [
                 "apoc.*"
