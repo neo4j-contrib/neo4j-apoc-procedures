@@ -1,5 +1,23 @@
 [
     {
+        "neo4j": "2026.11.0",
+        "neo4jVersion": "2026.11.0",
+        "apoc": "2026.10.0",
+        "version": "2026.10.0",
+        "url": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/2026.10.0",
+        "homepageUrl": "http://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/2026.10.0",
+        "jar": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/2026.10.0/apoc-2026.10.0-extended.jar",
+        "downloadUrl": "https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/2026.10.0/apoc-2026.10.0-extended.jar",
+        "sha1": "781f1ad31fda72992c3f6bed869918bfb367bf2b",
+        "sha256": "06d8a6c977add3504ad5f8370b31c0ea1efeee567773c24c3611c3ee2d60547f",
+        "md5": "f1b43171398b14eed4dd63f85e1b0f91",
+        "config": {
+            "+:dbms.security.procedures.unrestricted": [
+                "apoc.*"
+            ]
+        }
+    },
+    {
         "neo4j": "2026.10.2",
         "neo4jVersion": "2026.10.2",
         "apoc": "2026.10.0",
