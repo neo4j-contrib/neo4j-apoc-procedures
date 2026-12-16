@@ -8,7 +8,7 @@ APOC provides these set of procedures, which leverages the Rest APIs, to interac
 - `apoc.vectordb.chroma.*` (to interact with https://docs.trychroma.com/getting-started[Chroma])
 - `apoc.vectordb.weaviate.*` (to interact with https://weaviate.io/developers/weaviate[Weaviate])
 - `apoc.vectordb.custom.*` (to interact with other vector databases).
-- `apoc.vectordb.configure` (to store host, credentials and mapping into the system database)
+- `apoc.vectordb.configure` (to store host, credentials and mapping into the system database), `apoc.vectordb.configure.show` and `apoc.vectordb.configure.drop` (to list and remove them)
 
 All the procedures, except the `apoc.vectordb.configure` one, can have, as a final parameter,
 a configuration map with these optional parameters:
@@ -79,6 +79,19 @@ Configs stored by earlier versions, without a database, are still used if the in
 With more than one user database they are rejected, and `apoc.vectordb.configure` has to be executed again for them.
 
 NOTE:: this procedure is only executable by a user with admin permissions and against the system database
+
+[[vectordb_manage_configs]]
+To audit and remove the stored configs, `apoc.vectordb.configure.show` lists them (credentials are never returned)
+and `apoc.vectordb.configure.drop` removes one. Both are only executable by an admin against the system database:
+
+[source,cypher]
+----
+CALL apoc.vectordb.configure.show()
+CALL apoc.vectordb.configure.show('neo4j')
+CALL apoc.vectordb.configure.drop('QDRANT', 'qdrant-config-test', 'neo4j')
+// removes a config stored by an earlier version, which is not bound to a database
+CALL apoc.vectordb.configure.drop('QDRANT', 'qdrant-config-test', null)
+----
 
 [[vectordb_stored_credentials]]
 IMPORTANT: Stored credentials are only sent to the stored `host`.

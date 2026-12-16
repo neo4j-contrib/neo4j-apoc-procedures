@@ -1,0 +1,37 @@
+= apoc.vectordb.configure.drop
+:description: This section contains reference documentation for the apoc.vectordb.configure.drop procedure.
+
+label:procedure[] label:apoc-extended[]
+
+[.emphasis]
+Removes the config stored via `apoc.vectordb.configure` for the given database, and returns it. With `databaseName` null, removes the config not bound to a database
+
+== Signature
+
+[source]
+----
+apoc.vectordb.configure.drop(vectorName :: STRING?, configKey :: STRING?, databaseName :: STRING?) :: (vectorName :: STRING?, configKey :: STRING?, database :: STRING?, host :: STRING?, credentialsStored :: BOOLEAN?, mapping :: MAP?)
+----
+
+== Input parameters
+[.procedures, opts=header]
+|===
+| Name | Type | Default
+|vectorName|STRING?|null
+|configKey|STRING?|null
+|databaseName|STRING?|null
+|===
+
+== Output parameters
+[.procedures, opts=header]
+|===
+| Name | Type
+|vectorName|STRING
+|configKey|STRING
+|database|STRING
+|host|STRING
+|credentialsStored|BOOLEAN
+|mapping|MAP
+|===
+
+xref::database-integration/vectordb/index.adoc#vectordb_manage_configs[More documentation of apoc.vectordb.configure.drop,role=more information]

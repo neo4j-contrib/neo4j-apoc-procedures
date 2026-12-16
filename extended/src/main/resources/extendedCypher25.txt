@@ -251,6 +251,8 @@ apoc.vectordb.chroma.query
 apoc.vectordb.chroma.queryAndUpdate
 apoc.vectordb.chroma.upsert
 apoc.vectordb.configure
+apoc.vectordb.configure.drop
+apoc.vectordb.configure.show
 apoc.vectordb.custom
 apoc.vectordb.custom.get
 apoc.vectordb.milvus.createCollection

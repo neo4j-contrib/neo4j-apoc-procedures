@@ -8,6 +8,14 @@
 
 apoc.vectordb.configure(vectorName, host, credentialsValue, mapping) - To configure, given the vector defined by the 1st parameter, `host`, `credentials` and `mapping` into the system db
 |label:procedure[]
+|xref::overview/apoc.vectordb/apoc.vectordb.configure.show.adoc[apoc.vectordb.configure.show icon:book[]]
+
+apoc.vectordb.configure.show(databaseName) - Lists the configs stored via `apoc.vectordb.configure`, without credentials. If `databaseName` is given, only the configs of that database are returned. Configs not bound to a database have a null `database`
+|label:procedure[]
+|xref::overview/apoc.vectordb/apoc.vectordb.configure.drop.adoc[apoc.vectordb.configure.drop icon:book[]]
+
+apoc.vectordb.configure.drop(vectorName, configKey, databaseName) - Removes the config stored via `apoc.vectordb.configure` for the given database, and returns it. With `databaseName` null, removes the config not bound to a database
+|label:procedure[]
 |xref::overview/apoc.vectordb/apoc.vectordb.custom.adoc[apoc.vectordb.custom icon:book[]]
 
 apoc.vectordb.custom(host, $configuration) - fully customizable procedure, returns generic object results

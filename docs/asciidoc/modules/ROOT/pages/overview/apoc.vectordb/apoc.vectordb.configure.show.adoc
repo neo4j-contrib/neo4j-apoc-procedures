@@ -1,0 +1,35 @@
+= apoc.vectordb.configure.show
+:description: This section contains reference documentation for the apoc.vectordb.configure.show procedure.
+
+label:procedure[] label:apoc-extended[]
+
+[.emphasis]
+Lists the configs stored via `apoc.vectordb.configure`, without credentials. If `databaseName` is given, only the configs of that database are returned. Configs not bound to a database have a null `database`
+
+== Signature
+
+[source]
+----
+apoc.vectordb.configure.show(databaseName = "" :: STRING?) :: (vectorName :: STRING?, configKey :: STRING?, database :: STRING?, host :: STRING?, credentialsStored :: BOOLEAN?, mapping :: MAP?)
+----
+
+== Input parameters
+[.procedures, opts=header]
+|===
+| Name | Type | Default
+|databaseName|STRING?|""
+|===
+
+== Output parameters
+[.procedures, opts=header]
+|===
+| Name | Type
+|vectorName|STRING
+|configKey|STRING
+|database|STRING
+|host|STRING
+|credentialsStored|BOOLEAN
+|mapping|MAP
+|===
+
+xref::database-integration/vectordb/index.adoc#vectordb_manage_configs[More documentation of apoc.vectordb.configure.show,role=more information]
