@@ -64,13 +64,19 @@ Therefore, to store the vector info, we can execute the `CALL apoc.vectordb.conf
 where `vectorName` can be "QDRANT", "CHROMA", "PINECONE", "MILVUS" or "WEAVIATE", 
 that indicates info to be reused respectively by `apoc.vectordb.qdrant.\*`,`apoc.vectordb.chroma.*` and `apoc.vectordb.weaviate.*`.
 
-Then `keyConfig` is the configuration name, `databaseName` is the database where the config will be set,
+Then `keyConfig` is the configuration name, `databaseName` is the database where the config will be set (a database alias is resolved to its database),
 
 and finally the `configMap`, that can have:
 
 - `host` is the host base url, including the scheme (e.g. `https://my-host:6333`)
-- `credentialsValue` is the API key
+- `credentials` is the API key
 - `mapping` is a map that can be used by the `apoc.vectordb.\*.getAndUpdate` and `apoc.vectordb.*.queryAndUpdate` procedures
+
+[[vectordb_database_scope]]
+IMPORTANT: A stored config is bound to its `databaseName` and can only be used by procedures executed in that database.
+The same `keyConfig` can be configured for several databases, each with its own host and credentials.
+Configs stored by earlier versions, without a database, are still used if the instance has exactly one user database.
+With more than one user database they are rejected, and `apoc.vectordb.configure` has to be executed again for them.
 
 NOTE:: this procedure is only executable by a user with admin permissions and against the system database
 
