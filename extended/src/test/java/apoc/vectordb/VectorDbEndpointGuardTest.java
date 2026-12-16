@@ -11,6 +11,9 @@ import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 import org.neo4j.dbms.api.DatabaseManagementService;
 import org.neo4j.graphdb.GraphDatabaseService;
+import org.neo4j.graphdb.Label;
+import org.neo4j.graphdb.Node;
+import org.neo4j.graphdb.Transaction;
 import org.neo4j.test.TestDatabaseManagementServiceBuilder;
 
 import java.util.List;
@@ -120,6 +123,20 @@ public class VectorDbEndpointGuardTest {
                 map(ENDPOINT_KEY, callerUrl + "/custom", HEADERS_KEY, map("Api-Key", "caller-key")));
         assertEquals("/custom", request.path());
         assertEquals("caller-key", request.header("Api-Key"));
+    }
+
+    @Test
+    public void legacyConfigWithoutDatabaseIsUsedWithSingleUserDatabase() {
+        try (Transaction tx = databaseManagementService.database(SYSTEM_DATABASE_NAME).beginTx()) {
+            Node node = tx.createNode(Label.label(QDRANT.get().getLabel()));
+            node.setProperty("name", "legacy-key");
+            node.setProperty("host", storedUrl);
+            node.setProperty("credentials", "\"" + STORED_SECRET + "\"");
+            tx.commit();
+        }
+
+        RecordedRequest request = assertInfoSent(QDRANT_INFO, "legacy-key", map());
+        assertEquals("Bearer " + STORED_SECRET, request.header("Authorization"));
     }
 
     private static void configure(GraphDatabaseService sysDb, VectorDbHandler.Type type, String key, Map<String, Object> conf) {

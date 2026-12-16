@@ -216,6 +216,6 @@ public class Pinecone {
 
     private Map<String, Object> getVectorDbInfo(
             String hostOrKey, String index, Map<String, Object> configuration, String templateUrl) {
-        return getCommonVectorDbInfo(hostOrKey, index, configuration, templateUrl, DB_HANDLER);
+        return getCommonVectorDbInfo(hostOrKey, index, configuration, templateUrl, DB_HANDLER, db.databaseName());
     }
 }

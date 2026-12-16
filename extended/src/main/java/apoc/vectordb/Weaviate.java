@@ -266,7 +266,7 @@ public class Weaviate {
     }
 
     private Map<String, Object> getVectorDbInfo(String hostOrKey, String collection, Map<String, Object> configuration, String templateUrl) {
-        return getCommonVectorDbInfo(hostOrKey, collection, configuration, templateUrl, DB_HANDLER);
+        return getCommonVectorDbInfo(hostOrKey, collection, configuration, templateUrl, DB_HANDLER, db.databaseName());
     }
 
     protected String getWeaviateUrl(String hostOrKey) {
