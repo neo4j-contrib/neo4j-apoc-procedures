@@ -280,6 +280,8 @@ apoc.vectordb.milvus.info
 apoc.vectordb.custom.get
 apoc.vectordb.custom
 apoc.vectordb.configure
+apoc.vectordb.configure.drop
+apoc.vectordb.configure.show
 apoc.kafka.consume
 apoc.kafka.publish
 apoc.kafka.publish.sync
