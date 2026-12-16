@@ -201,7 +201,7 @@ public class ChromaDb {
     }
 
     private Map<String, Object> getVectorDbInfo(String hostOrKey, String collection, Map<String, Object> configuration, String templateUrl) {
-        return getCommonVectorDbInfo(hostOrKey, collection, configuration, templateUrl, DB_HANDLER);
+        return getCommonVectorDbInfo(hostOrKey, collection, configuration, templateUrl, DB_HANDLER, db.databaseName());
     }
 
     private static List<Map> listOfListsToMap(Map startMap) {

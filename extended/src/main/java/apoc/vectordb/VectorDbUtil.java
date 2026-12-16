@@ -11,6 +11,9 @@ import org.apache.commons.lang3.StringUtils;
 import org.neo4j.graphdb.Label;
 import org.neo4j.graphdb.Node;
 import org.neo4j.graphdb.Relationship;
+import org.neo4j.graphdb.Result;
+import org.neo4j.graphdb.ResourceIterator;
+import org.neo4j.graphdb.Transaction;
 
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -18,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 import static apoc.ml.RestAPIConfig.BASE_URL_KEY;
 import static apoc.ml.RestAPIConfig.BODY_KEY;
@@ -34,6 +38,8 @@ import static apoc.vectordb.VectorMappingConfig.NO_FIELDS_ERROR_MSG;
 public class VectorDbUtil {
 
     public static final String ERROR_READONLY_MAPPING = "The mapping is not possible with this procedure, as it is read-only.";
+    public static final String ERROR_UNSCOPED_CONFIG = "The config `%s` stored via `apoc.vectordb.configure` is not bound to a database. " +
+            "Execute `apoc.vectordb.configure` again to bind it to the database where it should be used.";
     public static final String ERROR_UNTRUSTED_ENDPOINT = "The credentials stored via `apoc.vectordb.configure` are only sent to the stored `host`. " +
             "To use a different `endpoint`, pass the host and the credentials explicitly.";
 
@@ -58,10 +64,11 @@ public class VectorDbUtil {
      * Get vector configuration from config. parameter and system db database
      */
     public static Map<String, Object> getCommonVectorDbInfo(
-            String hostOrKey, String collection, Map<String, Object> configuration, String templateUrl, VectorDbHandler handler) {
+            String hostOrKey, String collection, Map<String, Object> configuration, String templateUrl, VectorDbHandler handler,
+            String databaseName) {
         Map<String, Object> config = new HashMap<>(configuration);
 
-        Map<String, Object> systemDbProps = getSystemDbProps(hostOrKey, handler);
+        Map<String, Object> systemDbProps = getSystemDbProps(hostOrKey, databaseName, handler);
 
         String baseUrl = getBaseUrl(hostOrKey, handler, config, systemDbProps);
 
@@ -82,19 +89,58 @@ public class VectorDbUtil {
     }
 
     /**
-     * Retrieve, if exists, the properties stored via `apoc.vectordb.configure` procedure
+     * Retrieve, if exists, the properties stored via `apoc.vectordb.configure` procedure for the given database.
+     * A config stored for another database is never returned.
      */
-    private static Map<String, Object> getSystemDbProps(String hostOrKey, VectorDbHandler handler) {
+    private static Map<String, Object> getSystemDbProps(String hostOrKey, String databaseName, VectorDbHandler handler) {
+        ConfigLookup lookup;
         try {
-            Map<String, Object> props = withSystemDb(transaction -> {
-                Label label = Label.label(handler.getLabel());
-                Node node = transaction.findNode(label, SystemPropertyKeys.name.name(), hostOrKey);
-                return node == null ? Map.of() : node.getAllProperties();
-            });
-            return props;
+            Function<Transaction, ConfigLookup> find = transaction -> findConfig(transaction, hostOrKey, databaseName, handler);
+            lookup = withSystemDb(find);
         } catch (Exception e) {
             // Fallback in case of null keys/values
             return Map.of();
+        }
+        if (lookup.unusableLegacy()) {
+            throw new RuntimeException(ERROR_UNSCOPED_CONFIG.formatted(hostOrKey));
+        }
+        return lookup.props();
+    }
+
+    private record ConfigLookup(Map<String, Object> props, boolean unusableLegacy) {}
+
+    private static ConfigLookup findConfig(Transaction tx, String hostOrKey, String databaseName, VectorDbHandler handler) {
+        Label label = Label.label(handler.getLabel());
+
+        try (ResourceIterator<Node> scoped = tx.findNodes(label, Map.of(
+                SystemPropertyKeys.name.name(), hostOrKey,
+                SystemPropertyKeys.database.name(), databaseName))) {
+            if (scoped.hasNext()) {
+                return new ConfigLookup(scoped.next().getAllProperties(), false);
+            }
+        }
+
+        // configs stored before they were bound to a database
+        Node legacy;
+        try (ResourceIterator<Node> named = tx.findNodes(label, SystemPropertyKeys.name.name(), hostOrKey)) {
+            legacy = named.stream()
+                    .filter(n -> !n.hasProperty(SystemPropertyKeys.database.name()))
+                    .findFirst()
+                    .orElse(null);
+        }
+        if (legacy == null) {
+            return new ConfigLookup(Map.of(), false);
+        }
+        // with a single user database there is no other database that could use the config
+        return onlyOneUserDatabase(tx)
+                ? new ConfigLookup(legacy.getAllProperties(), false)
+                : new ConfigLookup(Map.of(), true);
+    }
+
+    private static boolean onlyOneUserDatabase(Transaction tx) {
+        Result result = tx.execute("SHOW DATABASES YIELD name, type WHERE type <> 'system' RETURN count(DISTINCT name) AS count");
+        try (result) {
+            return ((Number) result.next().get("count")).longValue() == 1L;
         }
     }
 

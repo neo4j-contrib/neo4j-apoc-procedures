@@ -252,13 +252,15 @@ public class VectorDb {
     public void vectordb(
             @Name("vectorName") String vectorName, @Name("configKey") String configKey, @Name("databaseName") String databaseName, @Name(value = "config", defaultValue = "{}") Map<String, Object> config) {
         SystemDbUtil.checkInSystemLeader(db);
-        SystemDbUtil.checkTargetDatabase(tx, databaseName, "Vector DB configuration");
+        String targetDatabase = SystemDbUtil.checkTargetDatabase(tx, databaseName, "Vector DB configuration");
         
         VectorDbHandler.Type type = VectorDbHandler.Type.valueOf( vectorName.toUpperCase() );
 
         withSystemDb(transaction -> {
             Label label = Label.label(type.get().getLabel());
-            Node node = Util.mergeNode(transaction, label, null, Pair.of(SystemPropertyKeys.name.name(), configKey));
+            Node node = Util.mergeNode(transaction, label, null,
+                    Pair.of(SystemPropertyKeys.name.name(), configKey),
+                    Pair.of(SystemPropertyKeys.database.name(), targetDatabase));
 
             Map mapping = (Map) config.get("mapping");
             String host = appendVersionUrlIfNeeded(type, (String) config.get("host"));
